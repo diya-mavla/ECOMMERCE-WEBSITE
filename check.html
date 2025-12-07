@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Checkout</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        .wrapper {
+            background: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #6a0dad;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <h2>Contact</h2>
+        <input id="email" type="email" placeholder="Email">
+
+        <h2>Delivery</h2>
+        <input id="fname" type="text" placeholder="First Name">
+        <input id="lname" type="text" placeholder="Last Name">
+        <input id="address" type="text" placeholder="Address">
+        <input id="city" type="text" placeholder="City">
+        <input id="pincode" type="text" placeholder="Pincode">
+
+        <h2>Order Summary</h2>
+        <div>Subtotal: <span id="subtotal">$0</span></div>
+        <div>Shipping: <span id="shipping">$0</span></div>
+        <div>Total: <b id="total">$0</b></div>
+
+        <h2>Payment</h2>
+        <input id="card" type="text" placeholder="Card Number">
+
+        <button class="btn" onclick="placeOrder()">Place Order</button>
+    </div>
+
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cart1")) || [];
+
+        function updateSummary() {
+            let sub = 0;
+            cart.forEach(item => sub += item.price * (item.qty || 1));
+
+            let ship = sub > 0 ? 50 : 0;
+            let total = sub + ship;
+
+            document.getElementById("subtotal").textContent = "$" + sub;
+            document.getElementById("shipping").textContent = "$" + ship;
+            document.getElementById("total").textContent = "$" + total;
+        }
+        updateSummary();
+
+        function placeOrder() {
+            // Clear the same cart used in your site
+            localStorage.removeItem("cart1");
+
+            // Redirect to success page (or home)
+            alert("Order placed successfully!");
+
+            window.location.href = "index.html";
+        }
+
+        function placeOrder() {
+
+            let req = ["email", "fname", "lname", "address", "city", "pincode", "card"];
+            for (let id of req) {
+                if (document.getElementById(id).value.trim() === "") {
+                    alert("Fill all the fields");
+                    return;
+                }
+            }
+
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+
+            localStorage.setItem("lastOrder", JSON.stringify(cart));
+
+            let firstProduct = cart[0].id;
+
+
+            localStorage.removeItem("cart1");
+
+            alert("Order placed successfully!");
+            window.location.href = "product.html?id=" + firstProduct;
+        }
+    </script>
+
+</body>
+
+</html>

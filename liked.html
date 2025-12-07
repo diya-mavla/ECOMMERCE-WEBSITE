@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Liked Items</title>
+    <style>
+        #likedItems {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .item {
+            /* border: 2px black solid; */
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .item img {
+            width: 70px;
+            height: 120px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 20px;
+            border: 1px solid #e5e5e5;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: left;
+        }
+
+        .tx {
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .card img {
+            margin-left: 40px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Your Liked Items</h1>
+    <div id="likedItems"></div>
+
+    <div class="top">
+        <button onclick="window.location.href='index.html'" style="margin-top: 50px; margin-left: 500px;">Back to
+            Products</button>
+    </div>
+
+    <script>
+        
+        let liked = JSON.parse(localStorage.getItem("likedList")) || [];
+        const box = document.getElementById("likedItems");
+
+        if (liked.length === 0) {
+            box.innerHTML = "<h2>No Liked Items</h2>";
+        }
+
+        box.innerHTML = liked.map(p => `
+    <div class="item card card img tx">
+        <img src="${p.img}">
+        <h3>${p.name}</h3>
+        <p>$${p.price}</p>
+    </div>
+`).join("");
+    </script>
+
+</body>
+
+</html>

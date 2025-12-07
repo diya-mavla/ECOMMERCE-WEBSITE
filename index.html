@@ -1,0 +1,166 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://kit.fontawesome.com/2d3c6518c0.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="st.css">
+</head>
+<body>
+
+    <div class="top-bar">
+    <div class="left-info">
+        <span><i class="phone">📞</i> 9876543210</span>
+        <span><i class="mail">✉️</i> info@somedomain.com</span>
+    </div>
+
+    <div class="right-info">
+        <a href="#">Store Location</a>
+        <a href="#">Track Your Order</a>
+
+        <div class="currency-dropdown">
+            <span>USD ▼</span>
+        </div>
+    </div>
+</div>
+
+<nav class="navbar">
+  
+    <div class="logo">
+        <img src="https://huge-shoes.myshopify.com/cdn/shop/files/shoe-logo-new_300x300.png?v=1613157234" alt="ShoeZone Logo">
+    </div>
+
+    
+    <ul class="menu">
+        <li><a href="#" class="active">Home</a></li>
+
+        <li class="dropdown">
+            <a href="#">Collection ▼</a>
+        </li>
+
+        <li><a href="#">Shoes</a></li>
+        <li><a href="#">Boots</a></li>
+        <li><a href="#">Climbing</a></li>
+
+        <li class="dropdown">
+            <a href="#">Pages ▼</a>
+        </li>
+    </ul>
+
+    <!-- Icons -->
+    <div class="icons">
+    <span class="icon">🔍</span>
+    <span class="icon">👤</span>
+
+    <div class="cart" onclick="window.location.href='cart.html'">
+        🛒 <span class="cart-count">0</span>
+    </div>
+
+    <div class="liked" onclick="window.location.href='liked.html'">
+        ❤️
+    </div>
+</div>
+
+</nav>
+<div class="toolbar">
+
+ 
+    <div class="paginate-box">
+        <label>Paginate by</label>
+        <select id="paginateSelect">
+            <option value="6">6</option>
+            <option value="9" selected>9</option>
+            <option value="12">12</option>
+        </select>
+    </div>
+
+  
+    <div class="sort-box">
+        <label>Sort by</label>
+        <select id="sortSelect">
+            <option value="featured" selected>Featured</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+        </select>
+    </div>
+
+</div>
+
+<div id="productContainer" class="grid-view"></div>
+<footer class="footer">
+  
+  <div class="footer-top">
+    <div class="footer-logo">
+      <h2>Shoe<span>Zone</span></h2>
+    </div>
+
+    <div class="footer-newsletter">
+      <input type="email" placeholder="Your email address">
+      <button>➤</button>
+    </div>
+
+    <div class="footer-social">
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-facebook-f"></i>
+      <i class="fab fa-google-plus-g"></i>
+      <i class="fab fa-tumblr"></i>
+    </div>
+  </div>
+
+  <div class="footer-main">
+
+   
+    <div class="footer-col">
+      <h3>Contact us</h3>
+      <p>🏠  No: 58 A, East Madison Street,<br>
+         Baltimore, MD, USA 4508</p>
+      <p>📞  000 - 123456789</p>
+      <p>✉️  info@example.com</p>
+    </div>
+
+    
+    <div class="footer-col">
+      <h3>Info</h3>
+      <ul>
+        <li><a href="#">Search Terms</a></li>
+        <li><a href="#">Advanced Search</a></li>
+        <li><a href="#">Orders and Returns</a></li>
+        <li><a href="#">Consultant</a></li>
+        <li><a href="#">Help & FAQs</a></li>
+      </ul>
+    </div>
+
+    
+    <div class="footer-col">
+      <h3>Help</h3>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="#">Search Terms</a></li>
+        <li><a href="#">Advanced Search</a></li>
+        <li><a href="#">Orders and Returns</a></li>
+        <li><a href="#">Consultant</a></li>
+        <li><a href="#">Help & FAQs</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+</footer>
+
+
+
+
+<script src="scri.js"></script>
+</body>
+</html>

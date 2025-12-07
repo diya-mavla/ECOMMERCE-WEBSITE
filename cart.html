@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart</title>
+
+<style>
+    body{
+        font-family: Arial;
+        background: #fff;
+        padding: 20px 50px;
+    }
+
+    .cart-wrapper{
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 40px;
+        margin-top: 30px;
+    }
+
+    /* LEFT SIDE */
+    .cart-products-box{
+        border: 1px solid #dcdcdc;
+        padding: 30px;
+    }
+
+    .cart-title{
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .cart-item{
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 20px;
+        border: 1px solid #eee;
+        padding: 20px;
+        position: relative;
+    }
+
+    .cart-item img{
+        width: 100%;
+        height: 110px;
+        object-fit: contain;
+    }
+
+    .remove-btn{
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background: #5a0fa6;
+        color: white;
+        border: none;
+        padding: 4px 8px;
+        cursor: pointer;
+    }
+
+    .item-name{
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .sub-text{
+        font-size: 14px;
+        color: gray;
+    }
+
+    .price{
+        margin: 10px 0;
+        font-weight: bold;
+    }
+
+    /* QUANTITY BOX */
+    .qty-box{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .qty-box button{
+        width: 35px;
+        height: 30px;
+        background: #5a0fa6;
+        border: none;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    .total{
+        margin-top: 10px;
+        font-size: 17px;
+        font-weight: bold;
+    }
+
+    /* RIGHT SUMMARY */
+    .summary-box{
+        border: 1px solid #dcdcdc;
+        padding: 30px;
+        height: fit-content;
+    }
+
+    .summary-title{
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .subtotal{
+        font-weight: bold;
+        margin-bottom: 25px;
+    }
+
+    .btn-purple{
+        width: 100%;
+        padding: 12px;
+        background: #5a0fa6;
+        color: white;
+        border: none;
+        margin: 10px 0;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    /* BOTTOM BUTTONS */
+    .bottom-buttons{
+        margin-top: 35px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .bottom-buttons button{
+        background: #5a0fa6;
+        color: white;
+        border: none;
+        padding: 13px 25px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+</style>
+
+</head>
+<body>
+
+<h1>Your Cart</h1>
+
+<div class="cart-wrapper">
+
+    <!-- LEFT CART ITEMS -->
+    <div>
+        <div class="cart-title">Products</div>
+
+        <div id="cartProducts" class="cart-products-box"></div>
+
+        <div class="bottom-buttons">
+            <button onclick="window.location.href='index.html'">CONTINUE SHOPPING</button>
+            <button onclick="saveCartOnly()">UPDATE CART</button>
+        </div>
+    </div>
+
+    <!-- RIGHT ORDER SUMMARY -->
+    <div class="summary-box">
+        <div class="summary-title">Order Summary</div>
+
+        <div id="subtotal" class="subtotal">Subtotal: $0.00</div>
+
+        <button class="btn-purple">ADD A NOTE TO YOUR ORDER</button>
+        <p style="color:gray; margin-top:10px;">
+            Shipping, taxes, and discounts will be calculated at checkout.
+        </p>
+
+        <button class="btn-purple" onclick="window.location.href='check.html'">PROCEED TO CHECKOUT</button>
+
+        <button class="btn-purple">
+            GET SHIPPING ESTIMATES ▼
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+// Load cart
+let cart = JSON.parse(localStorage.getItem("cart1")) || [];
+
+// Display all cart items
+function loadCart(){
+    let container = document.getElementById("cartProducts");
+    let subtotalBox = document.getElementById("subtotal");
+
+    if(cart.length === 0){
+        container.innerHTML = "<h3>Your cart is empty</h3>";
+        subtotalBox.textContent = "Subtotal : $0.00";
+        return;
+    }
+
+    container.innerHTML = cart.map((item, index) => `
+        <div class="cart-item">
+            <button class="remove-btn" onclick="removeItem(${index})">X</button>
+
+            <img src="${item.img}">
+
+            <div>
+                <div class="item-name">${item.name}</div>
+                <div class="sub-text">7 / yellow / leather</div>
+
+                <div class="price">$${item.price}</div>
+
+                <div class="qty-box">
+                    <button onclick="dec(${index})">-</button>
+                    <span>${item.qty || 1}</span>
+                    <button onclick="inc(${index})">+</button>
+                </div>
+
+                <div class="total">Total : $${(item.price * (item.qty||1)).toFixed(2)}</div>
+            </div>
+        </div>
+    `).join("");
+
+    updateSubtotal();
+}
+
+function inc(i){
+    cart[i].qty = (cart[i].qty || 1) + 1;
+    saveAndRefresh();
+}
+
+function dec(i){
+    if((cart[i].qty || 1) > 1){
+        cart[i].qty--;
+    }
+    saveAndRefresh();
+}
+
+function removeItem(i){
+    cart.splice(i,1);
+    saveAndRefresh();
+}
+
+function saveAndRefresh(){
+    localStorage.setItem("cart1", JSON.stringify(cart));
+    loadCart();
+}
+
+function saveCartOnly(){
+    alert("Cart updated!");
+}
+
+function updateSubtotal(){
+    let sub = 0;
+    cart.forEach(item => {
+        sub += item.price * (item.qty || 1);
+    });
+    document.getElementById("subtotal").textContent = "Subtotal : $" + sub.toFixed(2);
+}
+
+// INIT
+loadCart();
+
+</script>
+
+</body>
+</html>
